@@ -54,7 +54,7 @@ var (
 		hostPartS + portS + // a short name with required port
 		`)`
 	repoPartS  = `[a-z0-9]+(?:(?:\.|_|__|-+)[a-z0-9]+)*`
-	pathS      = `[/a-zA-Z0-9_\-. ~\+]+`
+	pathS      = `(?:[a-zA-Z]:[/\\])?[/\\a-zA-Z0-9_\-. ~\+]*` // Windows drive prefix and backslash separator
 	tagS       = `[a-zA-Z0-9_][a-zA-Z0-9._-]{0,127}`
 	digestS    = `[A-Za-z][A-Za-z0-9]*(?:[-_+.][A-Za-z][A-Za-z0-9]*)*[:][[:xdigit:]]{32,}`
 	schemeRE   = regexp.MustCompile(`^([a-z]+)://(.+)$`)
